@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CadencePlan | OneGTMLab</title>
+<meta name="description" content="PowerShell module: dates of an outbound sequence in business days, skipping weekends and listed holidays, with a channel per touch.">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">CadencePlan</h1>
+<p dir="auto">PowerShell module. Plan the dates of an outbound sales sequence in business days: give it a start date, the business-day offsets of each touch and a channel per touch, and it returns the calendar date and weekday of every step. Weekends are never used and you can list holidays to skip too. It does not send anything.</p>
+<p dir="auto">Part of the <a href="https://www.onegtmlab.dev">OneGTMLab</a> free GTM tools. Background on the idea: <a href="https://www.onegtmlab.dev/glossary/sales-engagement-platform">sales engagement platform</a>.</p>
+<h2 dir="auto">Install</h2>
+<pre class="notranslate"><code class="notranslate">Install-Module CadencePlan
+</code></pre>
+<h2 dir="auto">Use</h2>
+<p dir="auto">-Offsets are business days after the start (0 is the start day) and must not go backwards; -Channels must match them; -Skip takes holiday dates. A start on a weekend moves to Monday.</p>
+<pre class="notranslate"><code class="notranslate">$ pwsh -NoProfile -Command "Import-Module ./CadencePlan/CadencePlan.psd1; New-CadencePlan -Start 2026-12-23 -Offsets 0,2,5,9 -Channels email,linkedin,email,call -Skip 2026-12-25 | Format-Table -AutoSize"
+
+Step Offset Date       Weekday   Channel
+---- ------ ----       -------   -------
+   1      0 2026-12-23 Wednesday email
+   2      2 2026-12-28 Monday    linkedin
+   3      5 2026-12-31 Thursday  email
+   4      9 2027-01-06 Wednesday call
+</code></pre>
+<h2 dir="auto">Test</h2>
+<pre class="notranslate"><code class="notranslate">pwsh -NoProfile -File tests/Test-CadencePlan.ps1
+</code></pre>
+<p dir="auto">Offline, no network calls, no dependencies beyond the language runtime. MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/sequence-cadence-planner-powershell">github.com/jaizendra-netizen/sequence-cadence-planner-powershell</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>

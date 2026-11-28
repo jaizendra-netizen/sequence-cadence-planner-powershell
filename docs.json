@@ -1,0 +1,10 @@
+{
+  "name": "CadencePlan",
+  "description": "PowerShell module: dates of an outbound sequence in business days, skipping weekends and listed holidays, with a channel per touch.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}
